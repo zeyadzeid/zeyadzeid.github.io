@@ -38,3 +38,47 @@
   }, { threshold: 0.12 });
   items.forEach(function (el) { observer.observe(el); });
 })();
+
+// Certificates page: category filter plus live search (vanilla JS).
+// Cards are plain HTML, so the full list is readable without JavaScript.
+(function () {
+  "use strict";
+  var grid = document.getElementById("cert-grid");
+  if (!grid) return;
+  var cards = Array.prototype.slice.call(grid.querySelectorAll(".cert-card"));
+  var buttons = Array.prototype.slice.call(document.querySelectorAll(".filter-btn"));
+  var search = document.getElementById("cert-search");
+  var count = document.getElementById("cert-count");
+  var empty = document.getElementById("cert-empty");
+  var active = "all";
+
+  function apply() {
+    var q = search && search.value ? search.value.trim().toLowerCase() : "";
+    var shown = 0;
+    cards.forEach(function (card) {
+      var catOk = active === "all" || card.getAttribute("data-category") === active;
+      var textOk = !q || (card.getAttribute("data-search") || "").indexOf(q) !== -1;
+      var show = catOk && textOk;
+      card.hidden = !show;
+      if (show) shown += 1;
+    });
+    if (count) {
+      count.textContent = "Showing " + shown + " of " + cards.length + " certificates and awards.";
+    }
+    if (empty) empty.hidden = shown !== 0;
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      active = btn.getAttribute("data-filter") || "all";
+      buttons.forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      apply();
+    });
+  });
+  if (search) search.addEventListener("input", apply);
+  apply();
+})();
