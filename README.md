@@ -1,4 +1,4 @@
-# Zeyad Zeid, CDE ePortfolio (version 1, local build)
+# Zeyad Zeid, CDE ePortfolio (version 2, local build, not yet published)
 
 Plain static website: HTML + CSS + a little JavaScript. No build step, no
 frameworks, no external dependencies. Open `index.html` in a browser to
@@ -12,10 +12,17 @@ and from GitHub Pages under any path.
 - `projects/ecoplastic.html`, `projects/smart-aqua.html`,
   `projects/jordan-hydroponics.html`, `projects/kfupm.html`: project
   dossiers (problem → my role → approach → result → reflection → references)
-- `semester-1.html`: CDE Semester 1 coursework (group work marked, roles stated)
+- `semester-1.html`: CDE Semester 1, featured group work plus one module
+  card per course (topics, my work, tools, reflection; no grades)
+- `semester-2.html`, `semester-3.html`, `thesis.html`: honest planned pages
+  for the rest of the CDE journey, filled in as the work happens
+- `certificates.html`: awards, programmes, trainings and representation
+  roles, with category filter buttons and a search box (vanilla JS)
+- `skills.html`: grouped skills and languages, tied to evidence
 - `reflection.html`: dated reflection journal
 - `assets/css/style.css`: all styling (colours are variables at the top)
-- `assets/js/main.js`: mobile menu, active nav, scroll reveal (optional;
+- `assets/js/main.js`: mobile menu, active nav, scroll reveal,
+  certificates filter and search (optional;
   the site works without JavaScript)
 - `assets/img/`: real photos (WebP) plus a README listing placed and
   still-missing photos
